@@ -26,6 +26,10 @@ const ROUTING_PARAMS = ["lang", "slug"];
 // Nobody has a legitimate link this long. Skip decompressing anything bigger.
 const MAX_BLOB_LENGTH = 4000;
 
+// Only a sanity cap. The editor has stricter limits for new cards (_files/i18n.json),
+// but the old site had none, so old cards must not be cut short.
+const MAX_FIELD_LENGTH = 2000;
+
 // "/en/..." in the address -> language key in i18n.json
 const languageByPath: { [path: string]: string } = {};
 Object.keys(config.languages).forEach((key) => {
@@ -80,9 +84,17 @@ function readValues(blob: string | undefined) {
     ? parse(decompressed)
     : {};
 
-  const values: { [field in Field]: string } = { to: "", msg: "", from: "" };
+  // null = not in the link, so the card shows the language's default text.
+  // An empty string stays empty: on old cards someone may have cleared a field.
+  const values: { [field in Field]: string | null } = {
+    to: null,
+    msg: null,
+    from: null,
+  };
   FIELDS.forEach((field) => {
-    values[field] = clean(data[KEYS[field]], config.limits[field]);
+    if (data[KEYS[field]] !== undefined) {
+      values[field] = clean(data[KEYS[field]], MAX_FIELD_LENGTH);
+    }
   });
   return values;
 }
@@ -134,9 +146,9 @@ export default async (req: NowRequest, res: NowResponse) => {
     ogDescription,
     leadImageUrl,
     ogUrl,
-    cardTo: values.to || language.card.to,
-    cardMsg: values.msg || language.card.msg,
-    cardFrom: values.from || language.card.from,
+    cardTo: values.to !== null ? values.to : language.card.to,
+    cardMsg: values.msg !== null ? values.msg : language.card.msg,
+    cardFrom: values.from !== null ? values.from : language.card.from,
   };
 
   const data = template.replace(/\{\{(\w+)\}\}/g, (_, name: string) =>
