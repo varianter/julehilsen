@@ -1,8 +1,18 @@
 {
   "functions": {
+    "api/index.ts": {
+      "includeFiles": "_files/**"
+    },
     "api/preview.ts": {
       "includeFiles": "_files/**"
     }
   },
-  "rewrites": [{ "source": "/", "destination": "/api/index" }]
+  "rewrites": [
+    { "source": "/", "destination": "/api/index" },
+    { "source": "/:lang(no|en|sv)", "destination": "/api/index?lang=:lang" },
+    {
+      "source": "/:lang(no|en|sv)/:slug",
+      "destination": "/api/index?lang=:lang"
+    }
+  ]
 }
