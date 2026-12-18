@@ -71,7 +71,7 @@ main {
   font-size: 1rem;
   box-shadow: 1rem 2rem 3rem rgba(0, 0, 0, 0.25);
   position: relative;
-  transition: transform 1s 0.3s;
+  transition: transform 1s 0.3s, scale 0.3s;
   cursor: pointer;
   color: #111111;
 }
@@ -151,5 +151,37 @@ main {
 @media screen and (min-width: 600px) {
   .card__open {
     transform: translateX(50%);
+  }
+}
+
+/* The cover has its own artwork per language (the language is set on <html>) */
+html[lang="en"] .page__first {
+  background-image: url(../assets/front_eng.svg);
+}
+html[lang="sv"] .page__first {
+  background-image: url(../assets/front_swe.svg);
+}
+
+/* Long names and messages wrap inside the card */
+.page__second > * {
+  overflow-wrap: anywhere;
+}
+
+/* Make room for the edit panel (see editor.css) */
+main {
+  transition: padding 0.3s ease;
+}
+@media screen and (min-width: 1100px) {
+  body.editor-open main {
+    padding-right: var(--editor-w, 380px);
+  }
+}
+@media screen and (max-width: 1099.98px) {
+  body.editor-open main {
+    padding-bottom: 58vh;
+    padding-bottom: 58dvh;
+  }
+  body.editor-open .card {
+    scale: 0.55;
   }
 }

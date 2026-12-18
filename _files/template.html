@@ -1,19 +1,21 @@
 <!DOCTYPE html>
-<html lang="nb">
+<html lang="{{htmlLang}}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <link rel="stylesheet" href="src/index.css" />
-    <title>Julehilsen fra Variant</title>
+    <link rel="stylesheet" href="/src/index.css" />
+    <link rel="stylesheet" href="/src/editor.css" />
+    <title>{{ogTitle}}</title>
 
-    <link rel="shortcut icon" href="assets/favicon.png" type="image/png" />
+    <link rel="shortcut icon" href="/assets/favicon.png" type="image/png" />
 
     <meta name="description" content="{{ogDescription}}" />
 
     <meta property="og:title" content="{{ogTitle}}" />
     <meta property="og:description" content="{{ogDescription}}" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="{{ogLocale}}" />
     <meta property="og:image" content="{{leadImageUrl}}" />
     <meta property="og:url" content="{{ogUrl}}" />
 
@@ -30,17 +32,22 @@
         <div class="page">
           <div class="page__first"></div>
           <div class="page__second">
-            <v-field title="Til" class="fancy to">Til deg</v-field>
-            <v-field title="Hilsen">God jul!</v-field>
-            <v-field title="Fra" class="fancy from">Fra meg</v-field>
+            <div data-field="to" class="fancy to">{{cardTo}}</div>
+            <div data-field="msg">{{cardMsg}}</div>
+            <div data-field="from" class="fancy from">{{cardFrom}}</div>
           </div>
         </div>
       </article>
     </main>
 
-    <!-- Include variable injector script -->
+    <!-- Used by the editor to build the share link -->
     <script src="https://unpkg.com/lz-string@1.4.4/libs/lz-string.min.js"></script>
-    <script src="src/var-injector.js"></script>
+    <!-- Language, texts and whether this is a card someone received (see api/index.ts) -->
+    <script>
+      window.__JULEHILSEN__ = {{bootJson}};
+    </script>
+    <!-- The edit panel. It does nothing when the page is a received card -->
+    <script src="/src/editor.js"></script>
     <script>
       const card = document.querySelector(".card");
 

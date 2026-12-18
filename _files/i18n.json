@@ -1,0 +1,93 @@
+{
+  "default": "nb",
+  "limits": { "to": 60, "msg": 300, "from": 60 },
+  "languages": {
+    "nb": {
+      "name": "Norsk",
+      "path": "no",
+      "htmlLang": "nb",
+      "ogLocale": "nb_NO",
+      "ogImage": "/assets/background.jpg",
+      "og": {
+        "title": "Julehilsen fra {from}",
+        "titleDefault": "Julehilsen fra Variant",
+        "description": "Til {to}. Åpne julehilsenen!",
+        "descriptionNoTo": "Åpne julehilsenen!",
+        "descriptionDefault": "Lag din egen julehilsen fra Variant!"
+      },
+      "card": { "to": "Til deg", "msg": "God jul!", "from": "Fra meg" },
+      "ui": {
+        "open": "Skriv din hilsen",
+        "title": "Lag din julehilsen",
+        "intro": "Fyll ut feltene, så oppdateres kortet mens du skriver.",
+        "close": "Lukk",
+        "language": "Språk",
+        "to": "Til",
+        "msg": "Hilsen",
+        "from": "Fra",
+        "shareTitle": "Lenke du kan dele",
+        "copy": "Kopier lenke",
+        "copied": "Kopiert!",
+        "copyFailed": "Kunne ikke kopiere. Merk lenken og kopier den manuelt."
+      }
+    },
+    "en": {
+      "name": "English",
+      "path": "en",
+      "htmlLang": "en",
+      "ogLocale": "en_GB",
+      "ogImage": "/assets/background_eng.jpg",
+      "og": {
+        "title": "Christmas greeting from {from}",
+        "titleDefault": "Christmas greeting from Variant",
+        "description": "For {to}. Open your Christmas greeting!",
+        "descriptionNoTo": "Open your Christmas greeting!",
+        "descriptionDefault": "Make your own Christmas greeting from Variant!"
+      },
+      "card": { "to": "To you", "msg": "Merry Christmas!", "from": "From me" },
+      "ui": {
+        "open": "Write your greeting",
+        "title": "Make your greeting",
+        "intro": "Fill in the fields and the card updates as you type.",
+        "close": "Close",
+        "language": "Language",
+        "to": "To",
+        "msg": "Message",
+        "from": "From",
+        "shareTitle": "Link you can share",
+        "copy": "Copy link",
+        "copied": "Copied!",
+        "copyFailed": "Couldn't copy. Select the link and copy it manually."
+      }
+    },
+    "sv": {
+      "name": "Svenska",
+      "path": "sv",
+      "htmlLang": "sv",
+      "ogLocale": "sv_SE",
+      "ogImage": "/assets/background_swe.jpg",
+      "og": {
+        "title": "Julhälsning från {from}",
+        "titleDefault": "Julhälsning från Variant",
+        "description": "Till {to}. Öppna julhälsningen!",
+        "descriptionNoTo": "Öppna julhälsningen!",
+        "descriptionDefault": "Skapa din egen julhälsning från Variant!"
+      },
+      "card": { "to": "Till dig", "msg": "God jul!", "from": "Från mig" },
+      "ui": {
+        "open": "Skriv din hälsning",
+        "title": "Skapa din julhälsning",
+        "intro": "Fyll i fälten så uppdateras kortet medan du skriver.",
+        "close": "Stäng",
+        "language": "Språk",
+        "to": "Till",
+        "msg": "Hälsning",
+        "from": "Från",
+        "shareTitle": "Länk du kan dela",
+        "copy": "Kopiera länk",
+        "copied": "Kopierad!",
+        "copyFailed": "Det gick inte att kopiera. Markera länken och kopiera den manuellt."
+      }
+    }
+  }
+}
