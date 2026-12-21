@@ -3,18 +3,17 @@ import { join } from "path";
 import { readFileSync } from "fs";
 import LZString from "lz-string";
 import { parse } from "querystring";
+import { getLocale, getStrings } from "../lib/locale.js";
 
 const base = join(import.meta.dirname, "..", "_files");
 const template = readFileSync(join(base, "template.html"), "utf-8");
-
-const DEFAULT_TITLE = "Julehilsen fra Variant";
-const DEFAULT_DESCRIPTION = "Lag din egen julehilsen fra Variant!";
 
 export default async (req: VercelRequest, res: VercelResponse) => {
   const key = Object.keys(req.query)[0] ?? "";
   const decompressedKey = LZString.decompressFromEncodedURIComponent(key);
   const keyDec = decompressedKey ? parse(decompressedKey) : {};
   const to = firstString(keyDec["input-til"]).trim();
+  const t = getStrings(getLocale(req));
 
   const proto = req.headers["x-forwarded-proto"] == "http" ? "http" : "https";
   const origin = `${proto}://${req.headers.host}`;
@@ -23,15 +22,19 @@ export default async (req: VercelRequest, res: VercelResponse) => {
   const search = new URL(req.url ?? "/", origin).search;
 
   const values = {
-    ogTitle: to ? `Julehilsen til ${to}` : DEFAULT_TITLE,
-    ogDescription: to
-      ? `God jul fra alle oss i Variant!`
-      : DEFAULT_DESCRIPTION,
+    lang: t.lang,
+    ogLocale: t.ogLocale,
+    ogTitle: to ? t.titleTo(to) : t.defaultTitle,
+    ogDescription: to ? t.descriptionTo : t.defaultDescription,
     ogUrl: `${origin}/${search}`,
     imageUrl: `${origin}/api/preview${search}`,
-    imageAlt: to
-      ? `Julekort fra Variant til ${to}: God jul! Hilsen alle oss i Variant`
-      : "Julekort fra Variant: God jul! Hilsen alle oss i Variant",
+    imageAlt: to ? t.imageAltTo(to) : t.imageAlt,
+    labelTo: t.labelTo,
+    labelGreeting: t.labelGreeting,
+    labelFrom: t.labelFrom,
+    defaultTo: t.defaultTo,
+    defaultGreeting: t.defaultGreeting,
+    defaultFrom: t.defaultFrom,
   };
 
   const data = template.replace(/\{\{(\w+)\}\}/g, (match, name: string) =>

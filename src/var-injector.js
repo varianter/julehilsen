@@ -42,6 +42,26 @@ function createUiFramework() {
   );
 }
 const ui = createUiFramework();
+
+const i18n = {
+  nb: {
+    urlLabel: "Generert URL som kan kopieres",
+    copied: "Kopiert til clipboard",
+    copy: "COPY",
+    removeRow: "Fjern rad",
+    newRow: "Nye verdier",
+    toggle: "Sett inn verdier",
+  },
+  sv: {
+    urlLabel: "Genererad länk som kan kopieras",
+    copied: "Kopierad till urklipp",
+    copy: "KOPIERA",
+    removeRow: "Ta bort rad",
+    newRow: "Nya värden",
+    toggle: "Fyll i värden",
+  },
+};
+const t = i18n[document.documentElement.lang] || i18n.nb;
 const sel = document.querySelector.bind(document);
 const sela = document.querySelectorAll.bind(document);
 
@@ -229,7 +249,7 @@ function createUrlBox() {
   });
 
   return li({ class: "url-box" }, [
-    label({ for: "urlbox" }, ["Generert URL som kan kopieres"]),
+    label({ for: "urlbox" }, [t.urlLabel]),
     inputEl,
     button(
       {
@@ -237,10 +257,10 @@ function createUrlBox() {
         onClick() {
           inputEl.select();
           document.execCommand("copy");
-          alert("Kopiert til clipboard"); // Hah! Alert!
+          alert(t.copied); // Hah! Alert!
         },
       },
-      ["COPY"]
+      [t.copy]
     ),
   ]);
 }
@@ -260,7 +280,7 @@ function constructListsInput(lists, update) {
         ...children,
         button(
           {
-            title: "Fjern rad",
+            title: t.removeRow,
             type: "button",
             class: "loop_removeRow",
             onClick(e) {
@@ -342,7 +362,7 @@ function constructListsInput(lists, update) {
             type: "button",
             class: "loop_addRow",
           },
-          ["Nye verdier"]
+          [t.newRow]
         ),
       ]
     );
@@ -406,7 +426,8 @@ function createConstructInputLi(cb) {
             })
           );
 
-    return li([label({ for: id }, [title]), el]);
+    const labelText = field.getAttribute("data-label") || title;
+    return li([label({ for: id }, [labelText]), el]);
   };
 }
 
@@ -428,7 +449,7 @@ function getUnFormatter(name) {
 
 function container(form) {
   const { img, button, aside } = ui;
-  const title = "Sett inn verdier";
+  const title = t.toggle;
 
   const el = aside({ class: "var-injector" }, [
     button(

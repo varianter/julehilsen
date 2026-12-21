@@ -4,6 +4,7 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import LZString from "lz-string";
 import { parse } from "querystring";
+import { getLocale, getStrings, type Locale } from "../lib/locale.js";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
@@ -11,9 +12,14 @@ const MAX_NAME_LENGTH = 80;
 
 const base = join(import.meta.dirname, "..", "_files");
 const britti = readFileSync(join(base, "britti-500.ttf"));
-const background = `data:image/jpeg;base64,${readFileSync(
-  join(base, "background.jpg"),
-).toString("base64")}`;
+const backgroundFor = (locale: Locale) =>
+  `data:image/jpeg;base64,${readFileSync(
+    join(base, getStrings(locale).background),
+  ).toString("base64")}`;
+const backgrounds: Record<Locale, string> = {
+  nb: backgroundFor("nb"),
+  sv: backgroundFor("sv"),
+};
 
 // Minimal element factory so we don't need React/JSX for a single image.
 type Node = { type: string; props: Record<string, unknown> };
@@ -28,6 +34,8 @@ export default async (req: VercelRequest, res: VercelResponse) => {
   const decompressedKey = LZString.decompressFromEncodedURIComponent(key);
   const keyDec = decompressedKey ? parse(decompressedKey) : {};
   const to = truncate(String(keyDec["input-til"] ?? "").trim());
+  const locale = getLocale(req);
+  const t = getStrings(locale);
 
   const element = h(
     "div",
@@ -35,7 +43,7 @@ export default async (req: VercelRequest, res: VercelResponse) => {
       display: "flex",
       width: WIDTH,
       height: HEIGHT,
-      backgroundImage: `url(${background})`,
+      backgroundImage: `url(${backgrounds[locale]})`,
       backgroundSize: `${WIDTH}px ${HEIGHT}px`,
       fontFamily: "Britti",
     },
@@ -51,7 +59,11 @@ export default async (req: VercelRequest, res: VercelResponse) => {
               display: "flex",
               flexDirection: "column",
             },
-            h("div", { fontSize: 32, color: "#E43D47", marginBottom: 8 }, "Til"),
+            h(
+              "div",
+              { fontSize: 32, color: "#E43D47", marginBottom: 8 },
+              t.labelTo,
+            ),
             h(
               "div",
               {
