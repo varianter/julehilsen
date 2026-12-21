@@ -69,7 +69,24 @@ const i18n = {
     toggle: "Edit values",
   },
 };
-const t = i18n[document.documentElement.lang] || i18n.nb;
+const currentLang = i18n[document.documentElement.lang]
+  ? document.documentElement.lang
+  : "nb";
+const t = i18n[currentLang];
+
+const languages = [
+  { lang: "nb", name: "Norsk", host: "julehilsen.variant.no", local: "" },
+  { lang: "sv", name: "Svenska", host: "julhalsning.variant.se", local: "sv." },
+  { lang: "en", name: "English", host: "xmas.variantapp.com", local: "en." },
+];
+
+function languageUrl(language) {
+  const { hostname, port, protocol } = location;
+  if (hostname === "localhost" || hostname.endsWith(".localhost")) {
+    return `${protocol}//${language.local}localhost${port ? ":" + port : ""}/`;
+  }
+  return `https://${language.host}/`;
+}
 const sel = document.querySelector.bind(document);
 const sela = document.querySelectorAll.bind(document);
 
@@ -459,7 +476,20 @@ function container(form) {
   const { img, button, aside } = ui;
   const title = t.toggle;
 
+  const { nav, a, span } = ui;
+  const languageNav = nav(
+    { class: "languages" },
+    languages.map((language) =>
+      language.lang === currentLang
+        ? span({ lang: language.lang, "aria-current": "page" }, [language.name])
+        : a({ lang: language.lang, href: languageUrl(language) }, [
+            language.name,
+          ])
+    )
+  );
+
   const el = aside({ class: "var-injector" }, [
+    languageNav,
     button(
       {
         title,
