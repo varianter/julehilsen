@@ -19,6 +19,7 @@ const backgroundFor = (locale: Locale) =>
 const backgrounds: Record<Locale, string> = {
   nb: backgroundFor("nb"),
   sv: backgroundFor("sv"),
+  en: backgroundFor("en"),
 };
 
 // Minimal element factory so we don't need React/JSX for a single image.

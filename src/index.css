@@ -97,6 +97,9 @@ main {
 html[lang="sv"] .page__first {
   background-image: url(../assets/front-sv.svg);
 }
+html[lang="en"] .page__first {
+  background-image: url(../assets/front-en.svg);
+}
 .page__first::after {
   content: "";
   background-image: url(../assets/inside-left.svg);
