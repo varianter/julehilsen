@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/preview.mts": {
+    "api/preview.ts": {
       "includeFiles": "_files/**"
     }
   },

@@ -4,6 +4,7 @@
   "description": "Variant holiday card",
   "license": "MIT",
   "private": true,
+  "type": "module",
   "engines": {
     "node": ">=25"
   },

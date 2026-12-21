@@ -1,10 +1,10 @@
-import { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { join } from "path";
 import { readFileSync } from "fs";
-import { decompressFromEncodedURIComponent } from "lz-string";
+import LZString from "lz-string";
 import { parse } from "querystring";
 
-const base = join(__dirname, "..", "_files");
+const base = join(import.meta.dirname, "..", "_files");
 const template = readFileSync(join(base, "template.html"), "utf-8");
 
 const DEFAULT_TITLE = "Julehilsen fra Variant";
@@ -12,7 +12,7 @@ const DEFAULT_DESCRIPTION = "Lag din egen julehilsen fra Variant!";
 
 export default async (req: VercelRequest, res: VercelResponse) => {
   const key = Object.keys(req.query)[0] ?? "";
-  const decompressedKey = decompressFromEncodedURIComponent(key);
+  const decompressedKey = LZString.decompressFromEncodedURIComponent(key);
   const keyDec = decompressedKey ? parse(decompressedKey) : {};
   const to = firstString(keyDec["input-til"]).trim();
 
