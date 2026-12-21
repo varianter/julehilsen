@@ -60,6 +60,14 @@ const i18n = {
     newRow: "Nya värden",
     toggle: "Fyll i värden",
   },
+  en: {
+    urlLabel: "Generated link to copy",
+    copied: "Copied to clipboard",
+    copy: "COPY",
+    removeRow: "Remove row",
+    newRow: "New values",
+    toggle: "Edit values",
+  },
 };
 const t = i18n[document.documentElement.lang] || i18n.nb;
 const sel = document.querySelector.bind(document);

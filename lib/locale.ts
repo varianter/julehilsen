@@ -1,6 +1,6 @@
 import type { VercelRequest } from "@vercel/node";
 
-export type Locale = "nb" | "sv";
+export type Locale = "nb" | "sv" | "en";
 
 const strings = {
   nb: {
@@ -39,17 +39,38 @@ const strings = {
     defaultFrom: "Från mig",
     background: "background-sv.jpg",
   },
+  en: {
+    lang: "en",
+    ogLocale: "en_US",
+    defaultTitle: "Christmas greetings from Variant",
+    defaultDescription: "Make your own Christmas card from Variant!",
+    titleTo: (to: string) => `Christmas greetings to ${to}`,
+    descriptionTo: "Merry Christmas from all of us at Variant!",
+    imageAltTo: (to: string) =>
+      `Christmas card from Variant to ${to}: Merry Xmas! From all of us at Variant`,
+    imageAlt: "Christmas card from Variant: Merry Xmas! From all of us at Variant",
+    labelTo: "To",
+    labelGreeting: "Greeting",
+    labelFrom: "From",
+    defaultTo: "To you",
+    defaultGreeting: "Merry Christmas!",
+    defaultFrom: "From me",
+    background: "background-en.jpg",
+  },
 } as const;
 
 /**
- * Swedish on julhalsning.variant.se (any *.se host). Locally, use
- * http://sv.localhost:3000 to get the Swedish edition.
+ * Swedish on julhalsning.variant.se (any *.se host), English on
+ * xmas.variantapp.com, Norwegian everywhere else. Locally, use
+ * http://sv.localhost:3000 or http://en.localhost:3000.
  */
 export function getLocale(req: VercelRequest): Locale {
   const host = String(req.headers.host ?? "")
     .toLowerCase()
     .split(":")[0];
-  return host.endsWith(".se") || host.startsWith("sv.") ? "sv" : "nb";
+  if (host.endsWith(".se") || host.startsWith("sv.")) return "sv";
+  if (host === "xmas.variantapp.com" || host.startsWith("en.")) return "en";
+  return "nb";
 }
 
 export function getStrings(locale: Locale) {
