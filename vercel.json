@@ -1,5 +1,8 @@
 {
   "functions": {
+    "api/index.ts": {
+      "includeFiles": "_files/**"
+    },
     "api/preview.ts": {
       "includeFiles": "_files/**"
     }
