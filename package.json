@@ -5,17 +5,16 @@
   "license": "MIT",
   "private": true,
   "engines": {
-    "node": "18.x"
+    "node": ">=25"
   },
   "scripts": {
     "vercel-build": "yum install libuuid-devel libmount-devel && cp /lib64/{libuuid,libmount,libblkid}.so.1 node_modules/canvas/build/Release/"
   },
   "devDependencies": {
-    "@types/lz-string": "^1.3.34",
-    "@vercel/node": "^1.8.5"
+    "@vercel/node": "^42.0.2"
   },
   "dependencies": {
-    "canvas": "^2.6.1",
-    "lz-string": "^1.4.4"
+    "canvas": "^3.2.5",
+    "lz-string": "^1.5.0"
   }
 }

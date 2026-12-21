@@ -4,6 +4,8 @@ Julehilsen fra Variant
 
 ## Test lokalt
 
+Krever Node.js 25 eller nyere.
+
 Installer vercel cli:
 
 ```

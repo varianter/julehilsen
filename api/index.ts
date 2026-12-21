@@ -1,4 +1,4 @@
-import { NowRequest, NowResponse } from "@vercel/node";
+import { VercelRequest, VercelResponse } from "@vercel/node";
 import { join } from "path";
 import { readFileSync } from "fs";
 import { decompressFromEncodedURIComponent } from "lz-string";
@@ -7,7 +7,7 @@ import { parse } from "querystring";
 const base = join(__dirname, "..", "_files");
 const template = readFileSync(join(base, "template.html"), "utf-8");
 
-export default async (req: NowRequest, res: NowResponse) => {
+export default async (req: VercelRequest, res: VercelResponse) => {
   const key = Object.keys(req.query)[0];
   const decompressedKey = decompressFromEncodedURIComponent(key);
   const keyDec = decompressedKey ? parse(decompressedKey) : {};

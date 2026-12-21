@@ -1,4 +1,4 @@
-import { NowRequest, NowResponse } from "@vercel/node";
+import { VercelRequest, VercelResponse } from "@vercel/node";
 import {
   createCanvas,
   loadImage,
@@ -16,7 +16,7 @@ registerFont(join(base, "britti.woff2"), {
   style: "normal",
 });
 
-export default async (req: NowRequest, res: NowResponse) => {
+export default async (req: VercelRequest, res: VercelResponse) => {
   const bg = await loadImage(join(base, "background.jpg"));
   const key = Object.keys(req.query)[0];
   const decompressedKey = decompressFromEncodedURIComponent(key);
