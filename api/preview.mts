@@ -1,15 +1,15 @@
-import { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { ImageResponse } from "@vercel/og";
 import { readFileSync } from "fs";
 import { join } from "path";
-import { decompressFromEncodedURIComponent } from "lz-string";
+import LZString from "lz-string";
 import { parse } from "querystring";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
 const MAX_NAME_LENGTH = 80;
 
-const base = join(__dirname, "..", "_files");
+const base = join(import.meta.dirname, "..", "_files");
 const britti = readFileSync(join(base, "britti-500.ttf"));
 const background = `data:image/jpeg;base64,${readFileSync(
   join(base, "background.jpg"),
@@ -25,7 +25,7 @@ const h = (
 
 export default async (req: VercelRequest, res: VercelResponse) => {
   const key = Object.keys(req.query)[0] ?? "";
-  const decompressedKey = decompressFromEncodedURIComponent(key);
+  const decompressedKey = LZString.decompressFromEncodedURIComponent(key);
   const keyDec = decompressedKey ? parse(decompressedKey) : {};
   const to = truncate(String(keyDec["input-til"] ?? "").trim());
 
