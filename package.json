@@ -7,14 +7,11 @@
   "engines": {
     "node": ">=25"
   },
-  "scripts": {
-    "vercel-build": "yum install libuuid-devel libmount-devel && cp /lib64/{libuuid,libmount,libblkid}.so.1 node_modules/canvas/build/Release/"
-  },
   "devDependencies": {
     "@vercel/node": "^42.0.2"
   },
   "dependencies": {
-    "canvas": "^3.2.5",
+    "@vercel/og": "^1.4.0",
     "lz-string": "^1.5.0"
   }
 }

@@ -16,8 +16,8 @@ export default async (req: VercelRequest, res: VercelResponse) => {
   const proto = req.headers["x-forwarded-proto"] == "http" ? "http" : "https";
   const ogDomain = `${proto}://${req.headers.host}`;
   const ogUrl = `${ogDomain}${req.url}`;
-  const leadImageUrl = `${ogDomain}/assets/background.jpg`;
-  // const leadImageUrl = `${ogDomain}/api/preview${req.url}`;
+  const query = req.url?.split("?")[1];
+  const leadImageUrl = `${ogDomain}/api/preview${query ? `?${query}` : ""}`;
 
   const obj = {
     ogDomain,

@@ -18,4 +18,4 @@ Kjør opp lokal serverless emulasjon:
 vercel dev
 ```
 
-For kjøring av `canvas` se: https://www.npmjs.com/package/canvas
+Open Graph-bildet lages av `api/preview.ts` med [`@vercel/og`](https://vercel.com/docs/og-image-generation), uten native avhengigheter.
